@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VanQuang</title>
-<script>(function(){var t="light";try{t=localStorage.getItem("vq_theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})();</script>
+<script>(function(){var t="light";try{t=localStorage.getItem("vq_theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",(t==="dark"||t==="sunset")?t:"light")})();</script>
 <style>
 :root,:root[data-theme="light"]{--bg:#f6f7ff;--card:#ffffff;--ink:#1b2150;--mute:#646c98;--line:#dde1fb;--acc:#5457e0;--btn:#4a5df0;--btn-t:#fff;--note:#e4f6ec;--note-t:#1b6a3c;--shadow:0 6px 20px rgba(80,90,200,.12);--page:radial-gradient(120% 55% at 50% 0%,#e8ebff,rgba(246,247,255,0) 70%),linear-gradient(#fff,#f1f3ff);color-scheme:light}
 :root[data-theme="dark"]{--bg:#060a1c;--card:rgba(20,28,70,.72);--ink:#eef0ff;--mute:#97a0d4;--line:rgba(139,140,255,.3);--acc:#8b8cff;--btn:#3b5bff;--btn-t:#fff;--note:rgba(34,197,94,.14);--note-t:#6ee7a0;--shadow:none;--page:radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,0.8),transparent),radial-gradient(1px 1px at 84% 12%,rgba(255,255,255,0.7),transparent),radial-gradient(1.5px 1.5px at 72% 38%,rgba(255,255,255,0.6),transparent),radial-gradient(1px 1px at 8% 52%,rgba(255,255,255,0.6),transparent),radial-gradient(1.5px 1.5px at 90% 64%,rgba(255,255,255,0.7),transparent),radial-gradient(1px 1px at 22% 82%,rgba(255,255,255,0.5),transparent),radial-gradient(130% 70% at 50% 0%,#121846,#060a1c 72%);color-scheme:dark}
+:root[data-theme="sunset"]{--bg:#24111a;--card:rgba(58,24,38,.78);--ink:#fff0e6;--mute:#f3b59b;--line:rgba(255,155,107,.35);--acc:#ff8c5a;--btn:#f96b38;--btn-t:#fff;--note:rgba(255,140,90,.18);--note-t:#ffc39e;--shadow:0 6px 20px rgba(25,8,16,.38);--page:radial-gradient(125% 65% at 50% 0%,#ff7e5f 0%,#9b3b4b 42%,#24111a 85%);color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
@@ -82,6 +83,14 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:20px 16px 30px
 .join b{display:block;font-size:17px}
 .join span{display:block;color:var(--mute);font-size:14px}
 .join:focus-visible{outline:2px solid var(--acc)}
+.chips{display:flex;flex-wrap:nowrap;gap:5px;margin:0 0 18px}
+.chip{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:8px 5px;border-radius:999px;border:1.5px solid #d9a05b;background:#fff4e0;color:#6b3f10;font-size:clamp(8.5px,2.45vw,12.5px);font-weight:700;line-height:1.15;text-decoration:none;white-space:nowrap}
+.chip[aria-current="page"]{background:#ffe2b0;border-color:#f08a00;box-shadow:0 0 0 2px rgba(240,138,0,.28)}
+:root[data-theme="dark"] .chip{background:#2a2017;border-color:#8a5a2a;color:#f6dfb8}
+:root[data-theme="dark"] .chip[aria-current="page"]{background:#4a3014;border-color:#ffb347;box-shadow:0 0 0 2px rgba(255,179,71,.3)}
+:root[data-theme="sunset"] .chip{background:#3b1826;border-color:#c96545;color:#ffd8c2}
+:root[data-theme="sunset"] .chip[aria-current="page"]{background:#6e262b;border-color:#ff935c;box-shadow:0 0 0 2px rgba(255,147,92,.35)}
+.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -578,17 +587,18 @@ function landing(){
     <figure class="home-notice"><img src="img-thongbao.jpg" alt="Thông báo: FFVN đã ra mắt, FFTH và FFMAX sẽ bị xóa vào ngày 1/1/2027. Cách cài: Android đổi đường dẫn FFT cũ sang com.garena.ffvn, iOS dùng tài nguyên FFT cũ. Các mod cũ ADR/iOS lấy của FFTH để mod sang FFVN."></figure>`;
 }
 
-function allMods(){
-  const tiles = [
-    ["👕","MOD ĐỒ","Trang phục, nhân vật","mod-do","img-all-do.jpg",true],
-    ["🔫","MOD SÚNG","Skin súng và hiệu ứng","sung","img-all-sung.jpg",true],
-    ["🧊","MOD BOM KEO","Skin bom keo","bom-keo","img-all-keo.jpg",true],
-    ["🎮","HACK FF","Tiện ích Free Fire","hack-ff","img-all-hack.jpg",false],
-    ["💃","MOD HÀNH ĐỘNG","Hành động và emote","hanh-dong","img-all-hanhdong.jpg",false]
-  ];
-  app.innerHTML = `<h1 class="sec">ALL MOD</h1><div class="mod-grid">` +
-    tiles.map(([icon,title,desc,path,img,featured]) => `<a class="mod-tile" href="#/${path}"><span class="mod-preview"><img src="${img}" loading="lazy" decoding="async" alt="Ảnh xem trước ${title}"></span><span class="mod-tile-body"><span class="mod-tile-heading"><strong><span class="mod-icon" aria-hidden="true">${icon}</span>${title}</strong>${featured ? `<span class="mod-badge">MỚI</span>` : ""}</span><small>${desc}</small></span></a>`).join("") +
-    `</div>`;
+const MOD_TABS = [
+  ["mod-do", "👕", "MOD ĐỒ"],
+  ["sung", "🔫", "MOD SÚNG"],
+  ["bom-keo", "🧊", "MOD KEO"],
+  ["hanh-dong", "💃", "MOD HÀNH ĐỘNG"]
+];
+function allMods(active = "mod-do"){
+  const list = POSTS.filter(p => active === "mod-do" ? !p.cat : p.cat === active);
+  app.innerHTML = `<h1 class="sec">ALL MOD</h1>
+    <div class="chips" role="group" aria-label="Chọn loại mod">` +
+    MOD_TABS.map(([path, icon, title]) => `<a class="chip" href="#/${path}"${path === active ? ' aria-current="page"' : ""}><span aria-hidden="true">${icon}</span>${title}</a>`).join("") + `</div>` +
+    (list.length ? list.map(p => `<a class="card" href="#/${p.id}">${thumb(p)}<h2>${esc(p.title)}</h2><p>${esc(p.char)}</p></a>`).join("") : `<p class="hint">Chưa có bài trong mục này.</p>`);
 }
 
 function categoryPage(category, title, back = "all-mod"){
@@ -601,6 +611,7 @@ function categoryPage(category, title, back = "all-mod"){
 function home(){ categoryPage("mod-do", "MOD ĐỒ"); }
 
 function detail(p){
+  const back = { "sung": ["#/sung", "MOD SÚNG"], "bom-keo": ["#/bom-keo", "MOD KEO"], "hanh-dong": ["#/hanh-dong", "MOD HÀNH ĐỘNG"] }[p.cat] || ["#/mod-do", "MOD ĐỒ"];
   const group = (name, icon, links) => `<div class="box"><h3>${icon} ${name}</h3>` +
     p.versions.map(v => `<a class="dl" href="${esc(links[v] || "#")}" target="_blank" rel="noopener">${esc(v)}</a>`).join("") + `</div>`;
   app.innerHTML = `<article class="post">
@@ -609,7 +620,7 @@ function detail(p){
     <div class="date">Ngày đăng: ${esc(p.date)}</div>
     <ul class="info"><li>🎭 ${esc(p.char)}</li><li>📦 Phiên bản hỗ trợ: ${esc(p.versions.join(", "))}</li></ul><div class="note">${p.note || (p.cat === "sung" ? "Link Vượt 1 Lần" : "Link No Vượt")}</div>
     ${group("Android","📱",p.android)}${group("iOS","🍎",p.ios)}
-    <a class="back" href="${p.cat === "sung" ? "#/sung" : p.cat === "hanh-dong" ? "#/hanh-dong" : "#/mod-do"}">${p.cat === "sung" ? "← Quay lại MOD SÚNG" : p.cat === "hanh-dong" ? "← Quay lại MOD HÀNH ĐỘNG" : "← Quay lại MOD ĐỒ"}</a></article>`;
+    <a class="back" href="${back[0]}">← Quay lại ${back[1]}</a></article>`;
 }
 
 function guns(){
@@ -695,24 +706,36 @@ function box(){
 function route(){
   const id = location.hash.replace("#/", "");
   const p = POSTS.find(x => x.id === id);
-  id === "box-share" ? box() : id === "all-mod" ? allMods() : id === "sung" ? categoryPage("sung", "MOD SÚNG") : id === "bom-keo" ? categoryPage("bom-keo", "MOD BOM KEO") : id === "hack-ff" ? categoryPage("hack-ff", "HACK FF") : id === "hanh-dong" ? categoryPage("hanh-dong", "MOD HÀNH ĐỘNG") : id === "bao-loi" ? report() : id === "mod-do" ? home() : p ? detail(p) : landing();
+  id === "box-share" ? box() : id === "all-mod" ? allMods("mod-do") : MOD_TABS.some(t => t[0] === id) ? allMods(id) : id === "bao-loi" ? report() : p ? detail(p) : landing();
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 
 
-/* Chuyển giao diện sáng/tối và lưu lựa chọn trên thiết bị */
+/* Chuyển giao diện sáng / tối / hoàng hôn và lưu lựa chọn trên thiết bị */
+const THEMES = ["light", "sunset", "dark"];
+const THEME_INFO = {
+  light: { icon: "☀️", label: "Màu Sáng (nhấn để đổi sang Hoàng hôn)" },
+  sunset: { icon: "🌅", label: "Màu Hoàng hôn (nhấn để đổi sang Tối)" },
+  dark: { icon: "🌙", label: "Màu Tối (nhấn để đổi sang Sáng)" }
+};
 const themeBtn = document.getElementById("themeBtn");
 const applyTheme = theme => {
-  document.documentElement.setAttribute("data-theme", theme);
-  themeBtn.textContent = theme === "dark" ? "🌙" : "☀️";
-  themeBtn.setAttribute("aria-label", theme === "dark" ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối");
-  try { localStorage.setItem("vq_theme", theme); } catch (e) {}
+  const mode = THEMES.includes(theme) ? theme : "light";
+  document.documentElement.setAttribute("data-theme", mode);
+  themeBtn.textContent = THEME_INFO[mode].icon;
+  themeBtn.setAttribute("aria-label", THEME_INFO[mode].label);
+  themeBtn.setAttribute("title", THEME_INFO[mode].label);
+  try { localStorage.setItem("vq_theme", mode); } catch (e) {}
 };
 let savedTheme = "light";
 try { savedTheme = localStorage.getItem("vq_theme") || "light"; } catch (e) {}
-applyTheme(savedTheme === "dark" ? "dark" : "light");
-themeBtn.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+applyTheme(savedTheme);
+themeBtn.addEventListener("click", () => {
+  const cur = document.documentElement.dataset.theme || "light";
+  const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+  applyTheme(next);
+});
 
 /* Menu 3 gạch: Báo lỗi */
 const menuBtn = document.getElementById("menuBtn");
