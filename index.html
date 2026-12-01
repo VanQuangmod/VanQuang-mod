@@ -91,6 +91,12 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:20px 16px 30px
 :root[data-theme="sunset"] .chip{background:#3b1826;border-color:#c96545;color:#ffd8c2}
 :root[data-theme="sunset"] .chip[aria-current="page"]{background:#6e262b;border-color:#ff935c;box-shadow:0 0 0 2px rgba(255,147,92,.35)}
 .chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.search-wrap{position:relative;display:flex;align-items:center;margin:0 0 16px}
+.search-input{width:100%;padding:12px 38px 12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;box-shadow:var(--shadow);outline:none;transition:border-color .15s,box-shadow .15s}
+.search-input::placeholder{color:var(--mute)}
+.search-input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.search-clear{position:absolute;right:8px;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:none;border-radius:999px;background:transparent;color:var(--mute);font-size:15px;cursor:pointer}
+.search-clear:hover{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -644,14 +650,62 @@ const TAB_NOTES = {
   "hanh-dong": "Link No Vượt"
 };
 
+const SEARCH_PLACEHOLDERS = {
+  "mod-do": "Tìm kiếm tên Nhân Vật (ví dụ: Ignis)",
+  "sung": "Tìm kiếm tên súng (ví dụ: m1887)",
+  "bom-keo": "Tìm kiếm tên keo (ví dụ: keo sắc màu)",
+  "hanh-dong": "Tìm kiếm tên hành động (ví dụ: thỏ lắc hông)"
+};
+
+const normText = s => String(s || "")
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/đ/g, "d").replace(/Đ/g, "D")
+  .toLowerCase().trim();
+
+function renderPostCards(list, emptyMsg){
+  if (!list.length) return `<p class="hint">${esc(emptyMsg)}</p>`;
+  return list.map(p => `<a class="card" href="#/${p.id}">${thumb(p)}<h2>${esc(p.title)}</h2><p>${esc(p.char)}</p></a>`).join("");
+}
+
 function allMods(active = "mod-do"){
-  const list = POSTS.filter(p => active === "mod-do" ? !p.cat : p.cat === active);
+  const baseList = POSTS.filter(p => active === "mod-do" ? !p.cat : p.cat === active);
   const topNote = TAB_NOTES[active] || NOTICE;
+  const tabLabel = (MOD_TABS.find(t => t[0] === active) || ["", "", "MOD"])[2];
   app.innerHTML = `<h1 class="sec">ALL MOD</h1>
     <div class="chips" role="group" aria-label="Chọn loại mod">` +
     MOD_TABS.map(([path, icon, title]) => `<a class="chip" href="#/${path}"${path === active ? ' aria-current="page"' : ""}>${icon ? `<span aria-hidden="true">${icon}</span>` : ""}${title}</a>`).join("") + `</div>
-    <div class="note">${esc(topNote)}</div>` +
-    (list.length ? list.map(p => `<a class="card" href="#/${p.id}">${thumb(p)}<h2>${esc(p.title)}</h2><p>${esc(p.char)}</p></a>`).join("") : `<p class="hint">Chưa có bài trong mục này.</p>`);
+    <div class="note">${esc(topNote)}</div>
+    <div class="search-wrap">
+      <input type="search" class="search-input" id="modSearchInput" placeholder="${esc(SEARCH_PLACEHOLDERS[active] || `Tìm trong ${tabLabel}...`)}" autocomplete="off" aria-label="Tìm trong ${esc(tabLabel)}">
+      <button type="button" class="search-clear" id="modSearchClear" aria-label="Xóa từ khóa" hidden>✕</button>
+    </div>
+    <div id="modSearchResults">${renderPostCards(baseList, "Chưa có bài trong mục này.")}</div>`;
+
+  const input = document.getElementById("modSearchInput");
+  const clearBtn = document.getElementById("modSearchClear");
+  const resultsBox = document.getElementById("modSearchResults");
+  if (input && resultsBox) {
+    const updateList = () => {
+      const q = normText(input.value);
+      if (clearBtn) clearBtn.hidden = !q;
+      const filtered = !q ? baseList : baseList.filter(p =>
+        normText(p.title).includes(q) || normText(p.char).includes(q)
+      );
+      resultsBox.innerHTML = renderPostCards(
+        filtered,
+        q ? `Không tìm thấy bài nào khớp "${input.value.trim()}" trong ${tabLabel}.` : "Chưa có bài trong mục này."
+      );
+    };
+    input.addEventListener("input", updateList);
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        updateList();
+        input.focus();
+      });
+    }
+  }
 }
 
 function categoryPage(category, title, back = "all-mod"){
