@@ -632,16 +632,25 @@ function landing(){
 }
 
 const MOD_TABS = [
-  ["mod-do", "👕", "MOD ĐỒ"],
-  ["sung", "🔫", "MOD SÚNG"],
-  ["bom-keo", "🧊", "MOD KEO"],
-  ["hanh-dong", "💃", "MOD HÀNH ĐỘNG"]
+  ["mod-do", "", "MOD ĐỒ"],
+  ["sung", "", "MOD SÚNG"],
+  ["bom-keo", "", "MOD KEO"],
+  ["hanh-dong", "", "MOD HÀNH ĐỘNG"]
 ];
+const TAB_NOTES = {
+  "mod-do": "Link No Vượt",
+  "sung": "Link Vượt 1 Lần",
+  "bom-keo": "LINK VƯỢT 1 LẦN - ⚠ LƯU Ý: NÊN BẬT ĐỒ HỌA THƯỜNG TRỞ LÊN ĐỂ NHÌN RÕ ẢNH MOD, ĐỒ HỌA THẤP SẼ BỊ MỜ.",
+  "hanh-dong": "Link No Vượt"
+};
+
 function allMods(active = "mod-do"){
   const list = POSTS.filter(p => active === "mod-do" ? !p.cat : p.cat === active);
+  const topNote = TAB_NOTES[active] || NOTICE;
   app.innerHTML = `<h1 class="sec">ALL MOD</h1>
     <div class="chips" role="group" aria-label="Chọn loại mod">` +
-    MOD_TABS.map(([path, icon, title]) => `<a class="chip" href="#/${path}"${path === active ? ' aria-current="page"' : ""}><span aria-hidden="true">${icon}</span>${title}</a>`).join("") + `</div>` +
+    MOD_TABS.map(([path, icon, title]) => `<a class="chip" href="#/${path}"${path === active ? ' aria-current="page"' : ""}>${icon ? `<span aria-hidden="true">${icon}</span>` : ""}${title}</a>`).join("") + `</div>
+    <div class="note">${esc(topNote)}</div>` +
     (list.length ? list.map(p => `<a class="card" href="#/${p.id}">${thumb(p)}<h2>${esc(p.title)}</h2><p>${esc(p.char)}</p></a>`).join("") : `<p class="hint">Chưa có bài trong mục này.</p>`);
 }
 
