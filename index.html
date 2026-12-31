@@ -169,20 +169,30 @@ body.light .rb-arrow{background:#fff;color:#1b2150;border-color:#cbd3e8}
 </div>
 <button class="back rb-back" id="rbback">← Quay lại trang chủ</button>
 </section>
+<section id="lienquan" hidden>
+<h2 class="rb-section-title">MOD SKIN LIÊN QUÂN</h2>
+<div class="rb-card rb-blue-card">
+  <img class="rb-banner" src="img/anh7.webp" alt="Skin Edras Vấn Tâm Kiếm">
+  <div class="rb-top"><div class="rb-info"><b>MOD SKIN LQ - Edras Vấn Tâm Kiếm</b><small>Nhân vật: Edras</small></div></div>
+  <a class="rb-download" href="https://link4m.org/8LFlj" target="_blank" rel="noopener">⇩ Tải cho Android</a>
+  <a class="rb-download" href="https://link4m.org/VhJwXXSY" target="_blank" rel="noopener">⇩ Tải cho iOS</a>
+</div>
+<button class="back rb-back" id="lqback">← Quay lại trang chủ</button>
+</section>
 <footer>© VanQuang</footer>
 </main>
 
 <script>
 const $=id=>document.getElementById(id);let t;
-const go=id=>{['home','links','soon','roblox'].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)};
+const go=id=>{['home','links','soon','roblox','lienquan'].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)};
 $('rbPrev').onclick=()=>document.querySelector('.rb-carousel').scrollBy({left:-document.querySelector('.rb-carousel').clientWidth,behavior:'smooth'});
 $('rbNext').onclick=()=>document.querySelector('.rb-carousel').scrollBy({left:document.querySelector('.rb-carousel').clientWidth,behavior:'smooth'}); $('scriptPrev').onclick=()=>document.querySelector('.rb-script-carousel').scrollBy({left:-document.querySelector('.rb-script-carousel').clientWidth,behavior:'smooth'}); $('scriptNext').onclick=()=>document.querySelector('.rb-script-carousel').scrollBy({left:document.querySelector('.rb-script-carousel').clientWidth,behavior:'smooth'});
 $('ff').onclick=()=>go('links');
-$('lq').onclick=()=>go('soon');$('rb').onclick=()=>go('roblox');$('rbback').onclick=()=>go('home');
+$('lq').onclick=()=>go('lienquan');$('lqback').onclick=()=>go('home');$('rb').onclick=()=>go('roblox');$('rbback').onclick=()=>go('home');
 $('back2').onclick=()=>go('home');
 $('bell').onclick=()=>{$('note').hidden=!$('note').hidden;$('dot').hidden=true};
 $('moon').onclick=()=>{const l=document.body.classList.toggle('light');$('moon').textContent=l?'☀️':'🌙'};
-const EN={'Trang chủ':'Home','Mua Bán':'Buy & Sell','Kiếm Xu':'Earn Coins','Chào mừng đến với':'Welcome to','Danh sách game VIP':'VIP game list','Liên Quân':'Arena of Valor','Chào mừng bạn đến với web share mod free no vượt':'Welcome to the free mod sharing site, no link bypassing','Lấy MOD FREE Ở':'Get FREE MODs at','Xem tất cả liên kết':'See all links','Tham gia nhóm trên Zalo':'Join the Zalo group','Liên hệ trên Telegram':'Contact on Telegram','← Quay lại trang chủ':'← Back to home','Web đang được hoàn thiện, trang này sẽ sớm cập nhật':'This page is being built and will be updated soon','Tim và fl kênh TikTok: VanQuang🇰🇭':'Like and follow on TikTok: VanQuang🇰🇭'};
+const EN={'MOD SKIN LIÊN QUÂN':'ARENA OF VALOR SKIN MODS','Nhân vật: Edras':'Hero: Edras','⇩ Tải cho Android':'⇩ Download for Android','⇩ Tải cho iOS':'⇩ Download for iOS','Trang chủ':'Home','Mua Bán':'Buy & Sell','Kiếm Xu':'Earn Coins','Chào mừng đến với':'Welcome to','Danh sách game VIP':'VIP game list','Liên Quân':'Arena of Valor','Chào mừng bạn đến với web share mod free no vượt':'Welcome to the free mod sharing site, no link bypassing','Lấy MOD FREE Ở':'Get FREE MODs at','Xem tất cả liên kết':'See all links','Tham gia nhóm trên Zalo':'Join the Zalo group','Liên hệ trên Telegram':'Contact on Telegram','← Quay lại trang chủ':'← Back to home','Web đang được hoàn thiện, trang này sẽ sớm cập nhật':'This page is being built and will be updated soon','Tim và fl kênh TikTok: VanQuang🇰🇭':'Like and follow on TikTok: VanQuang🇰🇭'};
 const texts=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())if(EN[x.nodeValue])texts.push([x,x.nodeValue]);
 let en=false;
 $('lang').onclick=()=>{en=!en;texts.forEach(([e,v])=>e.nodeValue=en?EN[v]:v);$('lang').textContent=en?'🌐 EN':'🌐 VN';lines=en?linesEn:linesVi;n=0;c=0;del=false};
