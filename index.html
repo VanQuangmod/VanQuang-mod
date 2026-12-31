@@ -170,14 +170,57 @@ body.light .rb-arrow{background:#fff;color:#1b2150;border-color:#cbd3e8}
 <button class="back rb-back" id="rbback">← Quay lại trang chủ</button>
 </section>
 <section id="lienquan" hidden>
-<h2 class="rb-section-title">MOD SKIN LIÊN QUÂN</h2>
-<div class="rb-card rb-blue-card">
-  <img class="rb-banner" src="img/anh7.webp" alt="Skin Edras Vấn Tâm Kiếm">
-  <div class="rb-top"><div class="rb-info"><b>MOD SKIN LQ - Edras Vấn Tâm Kiếm</b><small>Nhân vật: Edras</small></div></div>
-  <a class="rb-download" href="https://link4m.org/8LFlj" target="_blank" rel="noopener">⇩ Tải cho Android</a>
-  <a class="rb-download" href="https://link4m.org/VhJwXXSY" target="_blank" rel="noopener">⇩ Tải cho iOS</a>
-</div>
+<style>
+.lq-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;margin:8px 0}
+.lq-head span,.lq-chip{border:1px solid #3a4a75;border-radius:10px;padding:6px 12px;color:#b9c8f0;font-size:13px}
+#lqq{box-sizing:border-box;width:100%;padding:13px;margin-bottom:14px;border-radius:14px;border:1px solid #3a4a75;background:#141f3d;color:#fff}
+.lq-card{background:linear-gradient(140deg,#15203c,#2a1d4d);border:1px solid #9b8cff;border-radius:20px;padding:12px;margin-bottom:16px;color:#fff;text-align:left}
+.lq-card img,.lq-box img{display:block;width:100%;cursor:pointer}
+.lq-card img{border-radius:12px}
+.lq-card h3{margin:12px 0 4px;font-size:18px}
+.lq-card p{margin:0 0 12px;color:#a9b6d8}
+.lq-foot{display:flex;gap:8px;align-items:center;border-top:1px solid #333f66;padding-top:12px}
+.lq-go{margin-left:auto;border:0;border-radius:12px;padding:12px 20px;background:linear-gradient(100deg,#ef3f98,#a855f7);color:#fff;font-weight:700}
+#lqm{position:fixed;inset:0;z-index:999;background:#000b;display:flex;padding:16px;overflow:auto}
+#lqm[hidden]{display:none}
+.lq-box{position:relative;margin:auto;width:100%;max-width:460px;background:#17161c;border:1px solid #343246;border-radius:22px;overflow:hidden;color:#fff;text-align:left}
+.lq-body{padding:22px}
+.lq-body small{letter-spacing:2px;color:#a5a3b5}
+.lq-btn{display:block;text-align:center;background:#1884ee;color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:15px;margin-top:10px}
+.lq-btn.off{background:#444}
+#lqx{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:22px}
+</style>
+<div class="lq-head"><h2 class="rb-section-title">MOD SKIN LIÊN QUÂN</h2><span id="lqn"></span></div>
+<input id="lqq" placeholder="Tìm tên skin hoặc tướng...">
+<div id="lqlist"></div>
 <button class="back rb-back" id="lqback">← Quay lại trang chủ</button>
+<div id="lqm" hidden><div class="lq-box"><button id="lqx" aria-label="Đóng">×</button><img id="lqimg" alt=""><div class="lq-body">
+<small>VANQUANG · FILE MOD SKIN</small><h3 id="lqt"></h3><p>File mod tải miễn phí cho nền tảng tương ứng.</p><div id="lqb"></div>
+<p><small style="letter-spacing:0">ⓘ Mở trang tải bên ngoài. Làm theo hướng dẫn trên trang để tải file.</small></p></div></div></div>
+<script>
+(()=>{
+// Thêm bài mới: chép một dòng, đổi tên, ảnh và link (bài mới để trên cùng)
+const P=[
+{t:'Tamyn Bạch Ngân Phi Tướng',h:'Tamyn',img:'img/anh8.webp',adr:'',ios:''},
+{t:'Edras Vấn Tâm Kiếm',h:'Edras',img:'img/anh7.webp',adr:'https://link4m.org/8LFlj',ios:'https://link4m.org/VhJwXXSY'}
+];
+const q=id=>document.getElementById(id);
+const btn=(u,n)=>u?`<a class="lq-btn" href="${u}" target="_blank" rel="noopener">↓ Tải cho ${n} →</a>`:`<span class="lq-btn off">${n}: đang cập nhật link</span>`;
+function draw(){
+const k=q('lqq').value.toLowerCase(),L=P.filter(p=>p.t.toLowerCase().includes(k));
+q('lqn').textContent=L.length+' / '+P.length+' bài';
+q('lqlist').innerHTML=L.map(p=>`<div class="lq-card" data-i="${P.indexOf(p)}"><img src="${p.img}" alt="${p.t}"><h3>${p.t}</h3><p>Nhân vật: ${p.h}</p><div class="lq-foot"><span class="lq-chip">Android</span><span class="lq-chip">iOS</span><button class="lq-go">↓ Tải ngay</button></div></div>`).join('');
+}
+q('lqlist').onclick=e=>{
+if(!e.target.closest('img,.lq-go'))return;
+const p=P[e.target.closest('.lq-card').dataset.i];
+q('lqimg').src=p.img;q('lqt').textContent=p.t.toUpperCase();
+q('lqb').innerHTML=btn(p.adr,'Android')+btn(p.ios,'iOS');q('lqm').hidden=false;
+};
+q('lqm').onclick=e=>{if(e.target.id==='lqm'||e.target.id==='lqx')q('lqm').hidden=true};
+q('lqq').oninput=draw;draw();
+})();
+</script>
 </section>
 <footer>© VanQuang</footer>
 </main>
